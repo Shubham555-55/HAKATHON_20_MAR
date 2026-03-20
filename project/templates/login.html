@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background: radial-gradient(circle at top,#1a1a2e,#0f3460,#000);
+font-family:sans-serif;
+color:white;
+}
+
+/* BIG CONTAINER */
+.container{
+width:350px;
+padding:40px;
+border-radius:25px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+box-shadow:0 0 30px rgba(0,255,255,0.3);
+text-align:center;
+animation:fade 1s ease;
+}
+
+/* Animation */
+@keyframes fade{
+from{opacity:0; transform:scale(0.9)}
+to{opacity:1; transform:scale(1)}
+}
+
+/* Inputs */
+input{
+width:100%;
+padding:12px;
+margin:12px 0;
+border:none;
+border-radius:12px;
+outline:none;
+}
+
+/* Glow effect */
+input:focus{
+transform:scale(1.05);
+box-shadow:0 0 12px cyan;
+}
+
+/* Button */
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+background:linear-gradient(90deg,cyan,pink);
+cursor:pointer;
+font-weight:bold;
+}
+
+/* Hover */
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px cyan;
+}
+
+a{
+color:cyan;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Login</h2>
+
+<form method="POST">
+<input type="email" name="email" placeholder="Email" required>
+<input type="password" name="password" placeholder="Password" required>
+<button>Login</button>
+</form>
+
+<p><a href="/register">Register</a></p>
+</div>
+<script src="/static/script.js"></script>
+</body>
+</html>

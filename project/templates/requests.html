@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Claim Requests</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+body{
+margin:0;
+font-family:sans-serif;
+background: radial-gradient(circle,#1a1a2e,#000);
+color:white;
+}
+
+/* TOP BAR */
+.top{
+display:flex;
+justify-content:space-between;
+padding:20px;
+align-items:center;
+}
+
+.top button{
+padding:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:cyan;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+padding:20px;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+transition:0.3s;
+box-shadow:0 0 10px rgba(0,255,255,0.3);
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 20px cyan;
+}
+
+/* STATUS COLORS */
+.pending{ color:yellow; }
+.approved{ color:lightgreen; }
+.rejected{ color:red; }
+
+/* BUTTONS */
+button{
+padding:10px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin-top:10px;
+width:100%;
+}
+
+.approve{
+background:linear-gradient(green,lightgreen);
+}
+
+.reject{
+background:linear-gradient(red,orange);
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+<h2>Claim Requests</h2>
+<div>
+<a href="/dashboard"><button>Dashboard</button></a>
+<a href="/logout"><button>Logout</button></a>
+</div>
+</div>
+
+<div class="grid">
+
+{% for r in data %}
+<div class="card">
+
+<h3>{{r[1]}}</h3>
+
+<p><b>Requester:</b> {{r[3]}}</p>
+
+<p>
+<b>Status:</b> 
+<span class="
+{% if r[4]=='Pending' %}pending
+{% elif r[4]=='Approved' %}approved
+{% else %}rejected{% endif %}
+">
+{{r[4]}}
+</span>
+</p>
+
+{% if r[4] == "Pending" %}
+<a href="/approve/{{r[0]}}">
+<button class="approve">Approve</button>
+</a>
+
+<a href="/reject/{{r[0]}}">
+<button class="reject">Reject</button>
+</a>
+{% else %}
+<p><b>Action Completed</b></p>
+{% endif %}
+
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+    
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff512f,#dd2476,#24c6dc,#514a9d);
+background-size:400% 400%;
+animation:bg 8s infinite;
+font-family:sans-serif;
+color:white;
+}
+
+@keyframes bg{
+0%{background-position:0%}
+50%{background-position:100%}
+100%{background-position:0%}
+}
+
+/* BIG CONTAINER */
+.container{
+width:380px;
+padding:40px;
+border-radius:25px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(20px);
+box-shadow:0 0 25px rgba(255,255,255,0.3);
+text-align:center;
+}
+
+/* Inputs */
+input{
+width:100%;
+padding:12px;
+margin:12px 0;
+border:none;
+border-radius:12px;
+}
+
+/* Focus */
+input:focus{
+transform:scale(1.05);
+box-shadow:0 0 10px pink;
+}
+
+/* Button */
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+background:linear-gradient(orange,pink);
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 15px orange;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Register</h2>
+
+<form method="POST">
+<input name="name" placeholder="Name" required>
+<input name="email" placeholder="Email" required>
+<input type="password" name="password" placeholder="Password" required>
+<button>Register</button>
+</form>
+
+</div>
+<script src="/static/script.js"></script>
+</body>
+</html>

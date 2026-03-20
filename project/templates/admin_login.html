@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:sans-serif;
+background: radial-gradient(circle,#1a1a2e,#000);
+color:white;
+}
+
+/* LOGIN BOX */
+.login-box{
+width:320px;
+padding:30px;
+border-radius:20px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+box-shadow:0 0 25px cyan;
+text-align:center;
+}
+
+/* INPUT */
+input{
+width:100%;
+padding:12px;
+margin:12px 0;
+border:none;
+border-radius:10px;
+outline:none;
+}
+
+input:focus{
+box-shadow:0 0 10px cyan;
+transform:scale(1.03);
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:linear-gradient(cyan,pink);
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px cyan;
+}
+
+/* TITLE */
+h2{
+margin-bottom:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+<form method="POST">
+
+<h2>Admin Login</h2>
+
+<input name="email" placeholder="Email" required>
+<input type="password" name="password" placeholder="Password" required>
+
+<button type="submit">Login</button>
+
+</form>
+</div>
+
+</body>
+</html>

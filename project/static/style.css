@@ -1,0 +1,232 @@
+/* ===== BODY BACKGROUND ===== */
+body{
+margin:0;
+font-family:sans-serif;
+color:white;
+overflow-x:hidden;
+
+/* Clean animated gradient */
+background: linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1a1a2e);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+}
+
+/* Gradient animation */
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* ===== REMOVE ANY EXTRA GLOW ===== */
+body::before,
+body::after{
+display:none !important;
+}
+
+/* ===== GLASS CARD ===== */
+.container, .card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+border-radius:20px;
+padding:20px;
+box-shadow:0 8px 25px rgba(0,0,0,0.3);
+transition:0.4s;
+}
+
+/* Hover effect */
+.container:hover, .card:hover{
+transform:translateY(-10px) scale(1.03);
+}
+
+/* ===== BUTTON ===== */
+button{
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:linear-gradient(45deg, cyan, pink);
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 10px cyan;
+}
+
+/* ===== INPUT ===== */
+input, select{
+padding:10px;
+border:none;
+border-radius:10px;
+margin:10px 0;
+outline:none;
+}
+
+input:focus{
+transform:scale(1.05);
+box-shadow:0 0 10px cyan;
+}
+
+/* ===== BUBBLES ===== */
+.bubble{
+position:fixed;
+bottom:-50px;
+background:rgba(255,255,255,0.1);
+border-radius:50%;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:0.5;
+}
+100%{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+/* ===== TEXT GLOW ===== */
+.glow-text{
+color:white;
+text-shadow:
+0 0 5px cyan,
+0 0 10px cyan,
+0 0 20px pink,
+0 0 40px pink;
+}
+
+/* ===== CARD GLOW ===== */
+.card, .container{
+box-shadow:
+0 0 10px rgba(0,255,255,0.2),
+0 0 20px rgba(255,0,150,0.2);
+transition:0.4s;
+}
+
+.card:hover, .container:hover{
+box-shadow:
+0 0 20px cyan,
+0 0 40px pink;
+transform:translateY(-10px) scale(1.03);
+}
+
+/* ===== BUTTON GLOW ===== */
+button{
+background:linear-gradient(45deg, cyan, pink);
+color:white;
+border:none;
+border-radius:10px;
+padding:10px 20px;
+transition:0.3s;
+}
+
+button:hover{
+box-shadow:
+0 0 10px cyan,
+0 0 20px pink,
+0 0 40px cyan;
+transform:scale(1.08);
+}
+
+/* ===== INPUT GLOW ===== */
+input:focus, select:focus{
+box-shadow:
+0 0 5px cyan,
+0 0 10px cyan,
+0 0 20px pink;
+transform:scale(1.05);
+}
+
+/* ===== BORDER GLOW ===== */
+.glow-border{
+border:2px solid transparent;
+background:linear-gradient(#111,#111) padding-box,
+linear-gradient(45deg, cyan, pink) border-box;
+}
+
+/* ===== SMALL HOVER LIGHT (NO CIRCLE ISSUE) ===== */
+.hover-light{
+position:relative;
+overflow:hidden;
+}
+
+.hover-light::after{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+transition:0.5s;
+}
+
+.hover-light:hover::after{
+left:100%;
+}
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+}
+
+.logo{
+font-size:26px;
+text-shadow:0 0 10px cyan;
+}
+
+/* HERO */
+.hero{
+display:flex;
+justify-content:space-around;
+align-items:center;
+height:80vh;
+padding:20px;
+flex-wrap:wrap;
+}
+
+/* TEXT */
+.hero-text{
+max-width:400px;
+}
+
+.hero-text h1{
+font-size:45px;
+}
+
+.hero-text p{
+margin:20px 0;
+opacity:0.8;
+}
+
+/* BUTTON */
+.cta{
+padding:12px 25px;
+font-size:16px;
+}
+
+/* IMAGE */
+.hero-img img{
+width:280px;
+transition:0.4s;
+}
+
+.hero-img img:hover{
+transform:scale(1.1) rotate(5deg);
+filter:drop-shadow(0 0 20px cyan);
+}
+
+/* FLOAT */
+.hero-img{
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+100%{transform:translateY(0)}
+}
